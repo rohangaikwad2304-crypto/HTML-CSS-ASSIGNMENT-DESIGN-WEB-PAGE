@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Layout Design</title>
+    <style>
+        /* CSS STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header: Logo Left, Social Right */
+        header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* Menubar */
+        nav {
+            background-color: #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 15px 25px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #444;
+            color: #00d4ff;
+        }
+
+        /* Layout Container (Sidebar + Main) */
+        .wrapper {
+            display: flex;
+            flex: 1;
+            /* Pushes footer to bottom */
+            width: 90%;
+            margin: 20px auto;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        aside {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        aside h3 {
+            margin-bottom: 15px;
+            border-bottom: 2px solid #00d4ff;
+            padding-bottom: 5px;
+        }
+
+        .sidebar-data {
+            list-style: none;
+        }
+
+        .sidebar-data li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        /* Main Content Area */
+        main {
+            flex: 3;
+        }
+
+        /* The Three Boxes */
+        .box-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            /* Responsive wrap */
+        }
+
+        .content-box {
+            flex: 1;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .content-box img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 10px 0;
+            background-color: #ddd;
+        }
+
+        .content-box h2 {
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .content-box p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .box-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">WEBSTUDIO</div>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="wrapper">
+
+        <aside>
+            <h3>Custom Data</h3>
+            <ul class="sidebar-data">
+                <li>📊 User Analytics</li>
+                <li>📅 Upcoming Events</li>
+                <li>📂 Project Files</li>
+                <li>⚙️ Account Settings</li>
+            </ul>
+        </aside>
+
+        <main>
+            <div class="box-container">
+                <div class="content-box">
+                    <h2>Web Design</h2>
+                    <img src="https://picsum.photos/id/1/300/200" alt="Box 1">
+                    <p>Modern and responsive UI/UX designs tailored for your brand identity.</p>
+                </div>
+                <div class="content-box">
+                    <h2>Development</h2>
+                    <img src="https://picsum.photos/id/2/300/200" alt="Box 2">
+                    <p>Clean, efficient code using the latest web technologies and frameworks.</p>
+                </div>
+                <div class="content-box">
+                    <h2>Marketing</h2>
+                    <img src="https://picsum.photos/id/3/300/200" alt="Box 3">
+                    <p>Strategic digital marketing to grow your online presence and reach.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>Sample Text &copy; 2026 WebStudio Design. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
